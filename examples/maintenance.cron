@@ -1,0 +1,10 @@
+# CronLoom demo crontab. All times are UTC unless a later CRON_TZ says otherwise.
+CRON_TZ=UTC
+MAILTO=ops@example.invalid
+*/15 * * * * /usr/local/bin/heartbeat --write-metrics
+30 2 * * * /usr/local/bin/snapshot --retain 7
+0 3 * * 0 /usr/local/bin/prune-logs --older-than 14d
+
+CRON_TZ=Asia/Tokyo
+45 8 * * 1-5 /usr/local/bin/daily-digest --channel ops
+

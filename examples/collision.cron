@@ -1,0 +1,5 @@
+# Two independent jobs that can wake the machine at the same instant.
+CRON_TZ=UTC
+*/15 * * * * /usr/local/bin/heartbeat
+0 * * * * /usr/local/bin/hourly-audit
+

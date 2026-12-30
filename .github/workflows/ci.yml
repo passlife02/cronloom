@@ -1,0 +1,32 @@
+name: Verify CronLoom
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install package (pulls tzdata on Windows only)
+        run: python -m pip install -e .
+      - name: Unit + CLI tests
+        run: python -m unittest discover -s tests -v
+      - name: CLI smoke (explain)
+        run: python -m cronloom explain "30 2 * * 1" --tz UTC --from 2026-01-01T00:00:00Z --next 1
+      - name: CLI smoke (lint demo)
+        run: python -m cronloom lint examples/maintenance.cron --tz UTC --from 2026-12-31T23:00:00Z --count 1 --strict

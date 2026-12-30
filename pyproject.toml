@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cronloom"
+version = "1.0.0"
+description = "Terminal-first cron expression laboratory: explain, project next runs and lint crontabs."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "passlife02" }]
+keywords = ["cron", "crontab", "scheduler", "cli", "timezone"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Environment :: Console",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Utilities",
+  "Topic :: System :: Systems Administration",
+]
+# On Windows the stdlib zoneinfo module has no IANA database. The marker keeps
+# Linux/macOS installations dependency-free while making Windows timezone names work.
+dependencies = ["tzdata>=2024.1; platform_system == 'Windows'"]
+
+[project.scripts]
+cronloom = "cronloom.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cronloom*"]
