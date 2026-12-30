@@ -258,6 +258,21 @@ class CliTests(unittest.TestCase):
         self.assertEqual(md.returncode, 0, md.stderr)
         self.assertIn("| 1 | `2026-01-05T02:00:00+00:00` |", md.stdout)
 
+    def test_non_utf8_console_encoding_is_handled(self) -> None:
+        # GitHub's Windows runners default stdout to cp1252. The CLI must not
+        # crash while printing its Chinese labels.
+        env = dict(os.environ)
+        env["PYTHONIOENCODING"] = "cp1252"
+        env.pop("PYTHONUTF8", None)
+        env["PYTHONPATH"] = str(ROOT)
+        result = subprocess.run(
+            [sys.executable, "-m", "cronloom", "explain", "0 9 * * 1-5", "--tz", "UTC", "--next", "1"],
+            cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8",
+            timeout=30, check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("字段拆解", result.stdout)
+
     def test_explain_text_json_and_output_file(self) -> None:
         result = self.run_cli("explain", "30 2 * * 1", "--tz", "UTC", "--from", "2026-01-01T00:00:00Z", "--next", "1")
         self.assertEqual(result.returncode, 0, result.stderr)

@@ -55,7 +55,7 @@ Vixie cron 的著名特例：日字段和星期字段都受限时是 OR，不是
 
 ## 测试与验证边界
 
-- 23 个 `unittest` 用例，其中解析部分用 `subTest` 覆盖多组非法表达式；测试调用同一份公开 CLI 做黑盒验证。
+- 24 个 `unittest` 用例，其中解析部分用 `subTest` 覆盖多组非法表达式；测试调用同一份公开 CLI 做黑盒验证，并显式用 `PYTHONIOENCODING=cp1252` 复现 Windows runner 的中文输出场景。
 - 覆盖：名称、范围、步长、列表、`7` 别名、6 字段、宏；严格晚于、分钟/秒级、闰日只返回窗口内部分、永不触发；DOM/DOW 的 OR 与 AND；IANA 时区（Asia/Shanghai）；DST 春季缺失与秋季回拨；描述语法；crontab 错误行、环境变量、`@reboot`、跨时区冲突检测；CLI 的 JSON/Markdown/输出文件/退出码。
 - CI 矩阵：Ubuntu + Windows × Python 3.10、3.11、3.12、3.13；每次安装 package（`pip install -e .`）并运行测试与两条 CLI 冒烟命令。
 - 本地 Windows 验证时通过 `pip install tzdata` 获得 IANA 数据库；仓库的 platform marker 让全新安装在 Windows 自动处理这一点。

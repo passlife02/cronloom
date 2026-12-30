@@ -127,7 +127,7 @@ print(report.as_dict()["collisions"])
 python -m unittest discover -s tests -v
 ```
 
-23 个 `unittest` 测试（非法表达式的多组值由 `subTest` 展开），覆盖解析（集合、范围、步长、名称、7=周日、6 字段、宏）、Vixie DOM/DOW 语义、闰日/永不触发、秒级投影、IANA 时区、DST 跳过与回拨去重、描述、crontab 解析/错误行/环境变量/碰撞，以及 CLI 的黑盒 JSON、Markdown、`--output` 与退出码。GitHub Actions 在 Ubuntu 与 Windows × Python 3.10–3.13 上运行测试与 CLI 冒烟检查。
+24 个 `unittest` 测试（非法表达式的多组值由 `subTest` 展开），覆盖解析（集合、范围、步长、名称、7=周日、6 字段、宏）、Vixie DOM/DOW 语义、闰日/永不触发、秒级投影、IANA 时区、DST 跳过与回拨去重、描述、crontab 解析/错误行/环境变量/碰撞，以及 CLI 的黑盒 JSON、Markdown、`--output` 与退出码。GitHub Actions 在 Ubuntu 与 Windows × Python 3.10–3.13 上运行测试与 CLI 冒烟检查；CLI 会把标准输出切到 UTF-8，避免 Windows 的 cp1252 管道打印中文标签时抛异常。
 
 ## 不做什么
 
